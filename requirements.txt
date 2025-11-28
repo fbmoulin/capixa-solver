@@ -1,0 +1,6 @@
+﻿fastapi==0.115.0
+uvicorn[standard]==0.30.6
+nopecha==0.5.3
+redis==5.0.8
+python-dotenv==1.0.1
+locust==2.31.0

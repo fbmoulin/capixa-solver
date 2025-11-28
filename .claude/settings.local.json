@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell.exe -Command \"Invoke-WebRequest -Uri ''https://github.com/fbmoulin/capixa-solver/archive/refs/heads/main.zip'' -OutFile ''capixa-solver.zip''; Expand-Archive -Path ''capixa-solver.zip'' -DestinationPath . -Force; Remove-Item ''capixa-solver.zip''; Get-ChildItem ''capixa-solver-main''\")",
+      "Bash(curl:*)",
+      "Bash(unzip:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
