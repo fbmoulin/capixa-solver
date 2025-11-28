@@ -4,7 +4,15 @@
       "Bash(powershell.exe -Command \"Invoke-WebRequest -Uri ''https://github.com/fbmoulin/capixa-solver/archive/refs/heads/main.zip'' -OutFile ''capixa-solver.zip''; Expand-Archive -Path ''capixa-solver.zip'' -DestinationPath . -Force; Remove-Item ''capixa-solver.zip''; Get-ChildItem ''capixa-solver-main''\")",
       "Bash(curl:*)",
       "Bash(unzip:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(git branch:*)",
+      "Bash(cat:*)",
+      "Bash(pip install:*)",
+      "Bash(playwright install:*)",
+      "Bash(python:*)"
     ],
     "deny": [],
     "ask": []

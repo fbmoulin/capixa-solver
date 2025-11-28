@@ -4,3 +4,5 @@ nopecha==0.5.3
 redis==5.0.8
 python-dotenv==1.0.1
 locust==2.31.0
+requests==2.31.0
+pydantic==2.9.2

@@ -71,6 +71,73 @@ locust -f tests/locustfile.py --host=http://localhost:8000
 - **locust** (2.31.0): Load testing framework
 - **playwright**: Browser automation (from base Docker image)
 
+## NopeCHA Integration
+
+NopeCHA provides API bindings for solving various CAPTCHA types. The library supports:
+
+### Supported HTTP Libraries
+- **requests** (sync) - recommended for simple use cases
+- **aiohttp** (async)
+- **httpx** (sync & async)
+- **urllib** (sync, built-in but not recommended)
+
+### Common CAPTCHA Types
+- hCaptcha
+- reCAPTCHA
+- Image recognition tasks
+
+### API Client Usage Examples
+
+**Synchronous (requests)**:
+```python
+from nopecha.api.requests import RequestsAPIClient
+
+api = RequestsAPIClient("YOUR_API_KEY")
+solution = api.solve_hcaptcha(
+    "b4c45857-0e23-48e6-9017-e28fff99ffb2",
+    "https://nopecha.com/demo/hcaptcha#easy"
+)
+token = solution["data"]
+```
+
+**Asynchronous (httpx)**:
+```python
+from nopecha.api.httpx import AsyncHTTPXAPIClient
+
+api = AsyncHTTPXAPIClient("YOUR_API_KEY")
+solution = await api.solve_hcaptcha(
+    "b4c45857-0e23-48e6-9017-e28fff99ffb2",
+    "https://nopecha.com/demo/hcaptcha#easy"
+)
+token = solution["data"]
+```
+
+**Image Recognition**:
+```python
+clicks = api.recognize_hcaptcha(
+    'Please click each image containing a cat-shaped cookie.',
+    [f"https://nopecha.com/image/demo/hcaptcha/{i}.png" for i in range(9)]
+)
+```
+
+**Check Balance**:
+```python
+balance = api.status()
+```
+
+### Extension Builder (for Browser Automation)
+```python
+from nopecha.extension import build_chromium
+
+# Download and configure extension
+output = build_chromium({"key": "YOUR_API_KEY"})
+
+# Use with undetected_chromedriver
+import undetected_chromedriver as uc
+options = uc.ChromeOptions()
+options.add_argument(f"load-extension={output}")
+```
+
 ## Deployment Notes
 
 - The application exposes port 8000
